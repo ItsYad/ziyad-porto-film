@@ -37,11 +37,15 @@
       </a>
 
       <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn is-active" data-lang-target="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang-target="en" aria-pressed="false">EN</button>
+        </div>
         <div class="mood-switch" role="group" aria-label="Pilih suasana tampilan">
           <button type="button" class="mood-btn is-active" data-mood-target="kalem" aria-pressed="true">Kalem</button>
           <button type="button" class="mood-btn" data-mood-target="ceria" aria-pressed="false">Ceria</button>
         </div>
-        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv btn-cv--mobile magnetic">CV</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv btn-cv--mobile magnetic" data-cv-link>CV</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
           <span></span>
           <span></span>
@@ -49,11 +53,11 @@
       </div>
 
       <nav id="primary-nav" class="site-nav" aria-label="Navigasi utama">
-        <a href="#ngoding">Ngoding</a>
-        <a href="#memimpin">Memimpin</a>
-        <a href="#panggung">Panggung</a>
-        <a href="#kontak">Kontak</a>
-        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv magnetic">Unduh CV</a>
+        <a href="#ngoding" data-i18n="nav.ngoding">Ngoding</a>
+        <a href="#memimpin" data-i18n="nav.memimpin">Memimpin</a>
+        <a href="#panggung" data-i18n="nav.panggung">Panggung</a>
+        <a href="#kontak" data-i18n="nav.kontak">Kontak</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv magnetic" data-cv-link data-i18n="nav.cv">Unduh CV</a>
       </nav>
     </div>
     <div class="film-progress" aria-hidden="true"><span id="film-progress-bar"></span></div>
@@ -82,11 +86,11 @@
             Halo, aku Ziyad. Mahasiswa Software Engineering ITS yang suka membangun aplikasi, memimpin tim, dan bicara di depan orang.
           </p>
           <div class="opening-actions">
-            <a href="#ngoding" class="btn-primary magnetic">Mulai ceritanya</a>
-            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic">Lihat CV (PDF)</a>
+            <a href="#ngoding" class="btn-primary magnetic" data-i18n="opening.ctaStart">Mulai ceritanya</a>
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic" data-cv-link data-i18n="opening.ctaCv">Lihat CV (PDF)</a>
           </div>
           <div class="opening-mood">
-            <span class="opening-mood-label">Suasana:</span>
+            <span class="opening-mood-label" data-i18n="mood.label">Suasana:</span>
             <div class="mood-switch mood-switch--hero" role="group" aria-label="Pilih suasana tampilan di pembuka">
               <button type="button" class="mood-btn is-active" data-mood-target="kalem" aria-pressed="true">Kalem</button>
               <button type="button" class="mood-btn" data-mood-target="ceria" aria-pressed="false">Ceria</button>
@@ -114,7 +118,7 @@
           </p>
         </div>
 
-        <div class="case-stack">
+        <div class="case-stack" id="featured-projects">
           <!-- Case 1 -->
           <article class="case-card">
             <div class="case-visual">
@@ -297,13 +301,17 @@
           </article>
         </div>
 
-        <!-- Proyek Lain -->
+        <!-- Arsip Proyek Berfilter (16 proyek lain) -->
         <div class="other-projects">
-          <h3>Proyek Lain</h3>
-          <p class="other-item">
-            <strong>VibeVault</strong> (proyek bersama): dibangun menggunakan FastAPI, Streamlit, dan SQLite.
-            <a href="https://github.com/ItsYad/VibeVault" target="_blank" rel="noopener noreferrer" class="text-link">Repository GitHub</a>
-          </p>
+          <h3 id="archive-title">Arsip Proyek</h3>
+          <p class="section-intro archive-sub" id="archive-sub">Jelajahi proyek lain berdasarkan kategori.</p>
+          <div id="project-filters" class="archive-filters" role="group" aria-label="Filter proyek"></div>
+          <div id="archive-projects" class="archive-grid">
+            <p class="other-item">
+              <strong>VibeVault</strong> (proyek bersama): dibangun menggunakan FastAPI, Streamlit, dan SQLite.
+              <a href="https://github.com/ItsYad/VibeVault" target="_blank" rel="noopener noreferrer" class="text-link">Repository GitHub</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -316,7 +324,7 @@
           <h2>Skill</h2>
         </div>
 
-        <div class="skill-rows">
+        <div class="skill-rows" id="skill-rows">
           <div class="skill-row">
             <span class="skill-cat">Backend</span>
             <p class="skill-items">Python, FastAPI, Express.js, PostgreSQL</p>
@@ -353,7 +361,14 @@
             <span id="timeline-fill" class="timeline-fill"></span>
           </div>
 
-          <ol class="leadership-list">
+          <ol class="leadership-list" id="leadership-list">
+            <li>
+              <span class="role-year">28 Des 2026 - 26 Mar 2027 · Magang KP</span>
+              <div>
+                <h3>PT Pelayanan Energi Batam - IT Infrastructure &amp; General Affair (GA)</h3>
+                <p>Menjalankan program Kerja Praktik (KP) selama 3 bulan mendukung operasional infrastruktur TI serta dukungan umum pada fungsi General Affair.</p>
+              </div>
+            </li>
             <li>
               <span class="role-year">2026</span>
               <div>
@@ -402,6 +417,13 @@
             </li>
           </ol>
         </div>
+
+        <!-- Usaha yang Dirintis -->
+        <div class="ventures-block">
+          <p class="eyebrow" id="ventures-eyebrow">Kewirausahaan</p>
+          <h3 class="ventures-heading" id="ventures-title">Usaha yang Dirintis</h3>
+          <div id="venture-grid" class="venture-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -416,18 +438,45 @@
           </p>
         </div>
 
-        <div class="stage-grid">
-          <article class="stage-item">
-            <p class="stage-year">2025</p>
-            <h3>MC Software Engineering Talk</h3>
-            <p>Memandu jalannya sesi diskusi dan tanya jawab pada acara Software Engineering Talk 2025.</p>
-          </article>
+        <div class="stage-grid" id="stage-grid">
           <article class="stage-item">
             <p class="stage-year">2024</p>
+            <h3>MC Software Engineering Talk</h3>
+            <p>Memandu jalannya sesi diskusi dan tanya jawab pada acara Software Engineering Talk I &amp; II (2024).</p>
+          </article>
+          <article class="stage-item">
+            <p class="stage-year">2025</p>
             <h3>MC dan Speaker Division Visit, ILITS Forda Batam</h3>
-            <p>Membawakan materi sekaligus memandu sesi pengenalan kampus ITS bagi siswa di Batam.</p>
+            <p>Membawakan materi sekaligus memandu sesi pengenalan kampus ITS bagi siswa di Batam (2025).</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Sertifikat Terpilih (6 utama + Lihat semua 22) -->
+    <section id="sertifikat" class="scene scene-certs" data-scene="Sertifikat">
+      <div class="container">
+        <div class="title-card">
+          <p class="eyebrow" id="certs-eyebrow">Bukti &amp; Pencapaian</p>
+          <h2 id="certs-title">Sertifikat Terpilih</h2>
+          <p class="section-intro" id="certs-sub">Enam sertifikat utama ditampilkan lebih dulu. Buka daftar lengkap untuk melihat seluruh 22 sertifikat.</p>
+        </div>
+        <div id="cert-grid" class="cert-grid"></div>
+        <div class="certs-actions">
+          <button type="button" id="cert-toggle" class="btn-secondary magnetic">Lihat semua (22 sertifikat)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Ringkas (Lazy Loading) -->
+    <section id="galeri" class="scene scene-gallery" data-scene="Galeri">
+      <div class="container">
+        <div class="title-card">
+          <p class="eyebrow" id="gallery-eyebrow">Dokumentasi</p>
+          <h2 id="gallery-title">Galeri Ringkas</h2>
+          <p class="section-intro" id="gallery-sub">Cuplikan kegiatan organisasi, kewirausahaan, dan momen tim di Surabaya dan Batam.</p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
 
@@ -439,7 +488,7 @@
           <h2>Pengalaman Lain</h2>
         </div>
 
-        <ul class="compact-list">
+        <ul class="compact-list" id="extras-list">
           <li>
             <strong>Staff Ahli Seminar Schematics</strong>
             <span>April 2025 sampai 2026</span>
@@ -453,8 +502,8 @@
             <span>2025</span>
           </li>
           <li>
-            <strong>Gold Medal SEAMO Paper D</strong>
-            <span>2020</span>
+            <strong>Gold Medal SEAMO Paper D (Top 8%)</strong>
+            <span>2019</span>
           </li>
         </ul>
       </div>
@@ -500,8 +549,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Ziyad Raziq Lahitidra Afey · Surabaya</span>
-      <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Unduh CV (PDF)</a>
+      <span id="footer-text">Ziyad Raziq Lahitidra Afey · Surabaya</span>
+      <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link" data-cv-link id="footer-cv">Unduh CV (PDF)</a>
     </div>
   </footer>
 
@@ -509,6 +558,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
