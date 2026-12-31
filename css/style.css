@@ -941,6 +941,17 @@ html[data-mood="ceria"] .btn-cv:hover {
   color: var(--muted);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.explore-link {
+  font-size: 0.85rem;
+}
+
 /* Arsip Proyek Berfilter */
 .archive-sub {
   margin-top: 0.45rem;

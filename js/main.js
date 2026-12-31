@@ -218,7 +218,7 @@ window.addEventListener("DOMContentLoaded", () => {
           (v) => `
             <article class="venture-card">
               <div class="venture-thumb">
-                <img src="${esc(v.image)}" alt="${esc(v.alt[lang])}" loading="lazy" decoding="async">
+                <img src="${esc(v.image)}" alt="${esc(v.alt[lang])}" decoding="async">
               </div>
               <div class="venture-body">
                 <span class="archive-meta">${esc(v.period[lang])}</span>
@@ -260,7 +260,7 @@ window.addEventListener("DOMContentLoaded", () => {
     grid.innerHTML = list
       .map((c) => {
         const thumb = c.image
-          ? `<div class="cert-thumb"><img src="${esc(c.image)}" alt="${esc(c.title[lang])}" loading="lazy" decoding="async"></div>`
+          ? `<div class="cert-thumb"><img src="${esc(c.image)}" alt="${esc(c.title[lang])}" decoding="async"></div>`
           : "";
         const pdfLink = c.pdf
           ? `<a href="${esc(c.pdf)}" target="_blank" rel="noopener noreferrer" class="cert-link">${esc(t.viewPdf)}</a>`
@@ -291,7 +291,7 @@ window.addEventListener("DOMContentLoaded", () => {
       .map(
         (g) => `
           <figure class="gallery-card">
-            <img src="${esc(g.src)}" alt="${esc(g.caption[lang])}" loading="lazy" decoding="async">
+            <img src="${esc(g.src)}" alt="${esc(g.caption[lang])}" decoding="async">
             <figcaption>${esc(g.caption[lang])}</figcaption>
           </figure>
         `
@@ -484,6 +484,9 @@ window.addEventListener("DOMContentLoaded", () => {
     syncSceneIntro("#kontak", t.contact.eyebrow, t.contact.title, t.contact.introCalm, t.contact.introCheerful, t.contact.sceneName);
     setText("#footer-text", t.footer.text);
     setText("#footer-cv", t.footer.cv);
+    const exploreLabel = lang === "en" ? "Explore 3D mode" : "Mode eksplorasi (3D)";
+    setText("#explore-v3-link", exploreLabel);
+    setText("#footer-explore", exploreLabel);
 
     renderFeaturedProjects(lang);
     renderArchive(lang);
