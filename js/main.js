@@ -487,6 +487,8 @@ window.addEventListener("DOMContentLoaded", () => {
     const exploreLabel = lang === "en" ? "Explore 3D mode" : "Mode eksplorasi (3D)";
     setText("#explore-v3-link", exploreLabel);
     setText("#footer-explore", exploreLabel);
+    setText("#secret-vault-title", lang === "en" ? "Other Deployed Portfolios" : "Arsip Portofolio Lainnya");
+    setText("#secret-vault-close", lang === "en" ? "Close" : "Tutup");
 
     renderFeaturedProjects(lang);
     renderArchive(lang);
@@ -503,6 +505,22 @@ window.addEventListener("DOMContentLoaded", () => {
       window.ScrollTrigger.refresh();
     }
   };
+
+  // Toggle panel tersembunyi portofolio lainnya di footer
+  const vaultBtn = document.getElementById("secret-vault-btn");
+  const vaultPanel = document.getElementById("secret-vault-panel");
+  const vaultClose = document.getElementById("secret-vault-close");
+  if (vaultBtn && vaultPanel) {
+    const toggleVault = (open) => {
+      vaultPanel.hidden = !open;
+      vaultBtn.setAttribute("aria-expanded", String(open));
+    };
+    vaultBtn.addEventListener("click", () => toggleVault(vaultPanel.hidden));
+    if (vaultClose) vaultClose.addEventListener("click", () => toggleVault(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !vaultPanel.hidden) toggleVault(false);
+    });
+  }
 
   // Toggle sertifikat 6 <-> 22
   const certToggleBtn = document.getElementById("cert-toggle");
