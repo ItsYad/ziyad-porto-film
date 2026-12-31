@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ziyad Raziq | Software Engineering ITS</title>
+  <meta name="description" content="Portofolio Ziyad Raziq Lahitidra Afey. Mahasiswa Software Engineering ITS Surabaya dengan minat frontend, data, kepemimpinan organisasi, dan kewirausahaan.">
+  <meta property="og:title" content="Ziyad Raziq | Portofolio">
+  <meta property="og:description" content="Awalnya kalem. Tunggu sampai ngobrol soal ide. Mahasiswa Software Engineering ITS Surabaya.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/foto.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#opening">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#opening" class="brand" aria-label="Ziyad beranda">
+        ziyad<span class="brand-dot">.</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Navigasi utama">
+        <a href="#ngoding">Ngoding</a>
+        <a href="#memimpin">Memimpin</a>
+        <a href="#panggung">Panggung</a>
+        <a href="#kontak">Kontak</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv">Unduh CV</a>
+      </nav>
+    </div>
+    <div class="film-progress" aria-hidden="true"><span id="film-progress-bar"></span></div>
+  </header>
+
+  <aside class="scene-indicator" aria-label="Penanda adegan halaman">
+    <span class="scene-label" id="scene-label">Opening</span>
+  </aside>
+
+  <main>
+    <!-- Opening -->
+    <section id="opening" class="scene scene-opening" data-scene="Opening">
+      <div class="container opening-grid">
+        <div class="opening-copy">
+          <p class="eyebrow anim-open anim-delay-1">Software Engineering · ITS Surabaya</p>
+          <h1 class="anim-open anim-delay-2">Awalnya kalem. Tunggu sampai ngobrol soal ide.</h1>
+          <p class="lead anim-open anim-delay-3">
+            Halo, aku Ziyad. Mahasiswa Software Engineering ITS yang suka membangun aplikasi, memimpin tim, dan bicara di depan orang.
+          </p>
+          <div class="opening-actions anim-open anim-delay-4">
+            <a href="#ngoding" class="btn-primary">Mulai ceritanya</a>
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary">Lihat CV (PDF)</a>
+          </div>
+        </div>
+
+        <figure class="portrait-arch anim-open anim-delay-3">
+          <img src="assets/foto.jpg" alt="Potret Ziyad Raziq Lahitidra Afey, mahasiswa Software Engineering ITS Surabaya">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Scene 1: Ngoding -->
+    <section id="ngoding" class="scene scene-one" data-scene="01 · Ngoding">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Scene 01</p>
+          <h2>Ngoding</h2>
+          <p class="section-intro">
+            Tiga studi kasus utama dari perkuliahan dan proyek tim, lengkap dengan masalah, peran, serta teknologi yang dipakai.
+          </p>
+        </div>
+
+        <div class="case-list">
+          <!-- Case 1 -->
+          <article class="case-card reveal">
+            <div class="case-summary">
+              <div>
+                <p class="case-meta">Tugas Kuliah · Backend &amp; Arsitektur</p>
+                <h3>Event Ticketing &amp; Booking System</h3>
+                <p class="case-brief">
+                  Sistem pemesanan tiket acara dengan pemisahan domain dan alur transaksi terstruktur.
+                </p>
+                <ul class="tech-tags" aria-label="Teknologi">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>Clean Architecture</li>
+                  <li>DDD</li>
+                  <li>CQRS</li>
+                  <li>PostgreSQL</li>
+                </ul>
+              </div>
+              <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-event-detail">
+                Buka detail
+              </button>
+            </div>
+
+            <div id="case-event-detail" class="case-detail" hidden>
+              <dl class="detail-grid">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Pemesanan tiket acara membutuhkan batas waktu pembayaran, pencegahan check-in ganda, dan aturan refund yang konsisten.</dd>
+                </div>
+                <div>
+                  <dt>Peran Saya</dt>
+                  <dd>Backend Developer (Tugas Kuliah Konstruksi Perangkat Lunak).</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Arsitektur terpisah menjadi layer Domain, Application (CQRS), Infrastructure (PostgreSQL/Alembic), dan Presentation (FastAPI).</dd>
+                </div>
+                <div>
+                  <dt>Tautan</dt>
+                  <dd>
+                    <a href="https://github.com/ItsYad/Event-Ticketing-Booking-System" target="_blank" rel="noopener noreferrer" class="text-link">
+                      Repository GitHub
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <div class="screenshot-placeholder">
+                <span>[PLACEHOLDER: letakkan screenshot di assets/projects/event-ticketing.png]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card reveal">
+            <div class="case-summary">
+              <div>
+                <p class="case-meta">Proyek Kelompok · Full-Stack Web</p>
+                <h3>MyGameList</h3>
+                <p class="case-brief">
+                  Aplikasi web pencatatan dan pengelolaan daftar gim dengan autentikasi pengguna.
+                </p>
+                <ul class="tech-tags" aria-label="Teknologi">
+                  <li>Express.js</li>
+                  <li>PostgreSQL</li>
+                  <li>React</li>
+                  <li>JWT</li>
+                </ul>
+              </div>
+              <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-mygamelist-detail">
+                Buka detail
+              </button>
+            </div>
+
+            <div id="case-mygamelist-detail" class="case-detail" hidden>
+              <dl class="detail-grid">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Mengelola dan mengeksplorasi koleksi gim pribadi membutuhkan katalog terstruktur dan akses akun yang aman.</dd>
+                </div>
+                <div>
+                  <dt>Peran Saya</dt>
+                  <dd>Kontributor Proyek Kelompok.</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Aplikasi web full-stack dengan autentikasi dual-token berbasis JWT.</dd>
+                </div>
+                <div>
+                  <dt>Tautan</dt>
+                  <dd>Repository tim (belum dipublikasikan di profil GitHub pribadi).</dd>
+                </div>
+              </dl>
+              <div class="screenshot-placeholder">
+                <span>[PLACEHOLDER: letakkan screenshot di assets/projects/mygamelist.png]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-card reveal">
+            <div class="case-summary">
+              <div>
+                <p class="case-meta">Tugas Kuliah Frontend · Web App</p>
+                <h3>EduSmart</h3>
+                <p class="case-brief">
+                  Antarmuka web pembelajaran dengan manajemen state dan pengambilan data terstruktur.
+                </p>
+                <ul class="tech-tags" aria-label="Teknologi">
+                  <li>Tailwind</li>
+                  <li>React Hooks</li>
+                  <li>TanStack Query</li>
+                  <li>Redux</li>
+                  <li>JWT</li>
+                </ul>
+              </div>
+              <button type="button" class="case-toggle" aria-expanded="false" aria-controls="case-edusmart-detail">
+                Buka detail
+              </button>
+            </div>
+
+            <div id="case-edusmart-detail" class="case-detail" hidden>
+              <dl class="detail-grid">
+                <div>
+                  <dt>Masalah</dt>
+                  <dd>Platform edukasi web membutuhkan manajemen state frontend modern dan alur autentikasi yang menjaga sesi pengguna.</dd>
+                </div>
+                <div>
+                  <dt>Peran Saya</dt>
+                  <dd>Pengembang Frontend (Tugas Pengembangan Frontend).</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>Antarmuka web edukasi dengan React, Tailwind CSS, TanStack Query, Redux, dan rotasi refresh token JWT.</dd>
+                </div>
+                <div>
+                  <dt>Tautan</dt>
+                  <dd>[PLACEHOLDER: tautan repository publik menunggu konfirmasi]</dd>
+                </div>
+              </dl>
+              <div class="screenshot-placeholder">
+                <span>[PLACEHOLDER: letakkan screenshot di assets/projects/edusmart.png]</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Proyek Lain -->
+        <div class="other-projects reveal">
+          <h3>Proyek Lain</h3>
+          <p class="other-item">
+            <strong>VibeVault</strong> (proyek berpasangan PBKK): aplikasi rekomendasi film dan musik berbasis kuis selera, dibangun menggunakan FastAPI, Streamlit, dan SQLite.
+            <a href="https://github.com/ItsYad/VibeVault" target="_blank" rel="noopener noreferrer" class="text-link">Repository GitHub</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill (setelah Scene 1) -->
+    <section id="skill" class="scene scene-skill" data-scene="Skill">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kemampuan Teknis [CEK]</p>
+          <h2>Skill</h2>
+          <p class="section-intro">
+            Dikelompokkan berdasarkan area kerja. Tandai dan hapus item [CEK] yang belum dikuasai.
+          </p>
+        </div>
+
+        <div class="skill-groups">
+          <div class="skill-group reveal">
+            <h3>Backend</h3>
+            <ul class="tech-tags">
+              <li>Python [CEK]</li>
+              <li>FastAPI [CEK]</li>
+              <li>Express.js [CEK]</li>
+              <li>PostgreSQL [CEK]</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3>Frontend</h3>
+            <ul class="tech-tags">
+              <li>React [CEK]</li>
+              <li>Tailwind CSS [CEK]</li>
+              <li>Redux [CEK]</li>
+              <li>TanStack Query [CEK]</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3>Konsep</h3>
+            <ul class="tech-tags">
+              <li>Clean Architecture [CEK]</li>
+              <li>DDD [CEK]</li>
+              <li>Autentikasi JWT [CEK]</li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3>Lainnya</h3>
+            <ul class="tech-tags">
+              <li>Figma [CEK]</li>
+              <li>Analisis data [CEK]</li>
+              <li>Public speaking [CEK]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Memimpin -->
+    <section id="memimpin" class="scene scene-two" data-scene="02 · Memimpin">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Scene 02</p>
+          <h2>Memimpin</h2>
+          <p class="section-intro">
+            Menggerakkan tim mahasiswa, menyusun arah program, dan mengelola kemitraan di lingkungan ITS.
+          </p>
+        </div>
+
+        <ol class="leadership-list">
+          <li class="reveal">
+            <span class="role-year">2026</span>
+            <div>
+              <h3>CEO Flexoo Software House</h3>
+              <p>Memimpin arah organisasi software house mahasiswa di bawah Departemen Informatika ITS.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="role-year">2025 hingga 2026</span>
+            <div>
+              <h3>Kabiro Research &amp; Development, EDD HMTC ITS</h3>
+              <p>Mengelola program riset dan pengembangan kewirausahaan di HMTC ITS.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="role-year">10 Sep 2026</span>
+            <div>
+              <h3>Best Kabiro EDD HMTC ITS</h3>
+              <p>Penghargaan kinerja kepemimpinan biro di Entrepreneurship Development Department HMTC ITS.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="role-year">2026</span>
+            <div>
+              <h3>Head of Sponsor Sub-Division, ILITS Forda Batam</h3>
+              <p>Menghimpun dana sponsor sebesar Rp15.000.000 untuk pelaksanaan kegiatan daerah.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="role-year">2026</span>
+            <div>
+              <h3>Project Officer TCatalyst</h3>
+              <p>Mengoordinasikan perencanaan hingga pelaksanaan acara literasi finansial dan pengembangan bisnis.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="role-year">2025</span>
+            <div>
+              <h3>CMO TUTAS</h3>
+              <p>Mengelola strategi komunikasi dan pemasaran publik kegiatan TUTAS 2025.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Scene 3: Di panggung -->
+    <section id="panggung" class="scene scene-three" data-scene="03 · Di panggung">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Scene 03</p>
+          <h2>Di panggung</h2>
+          <p class="section-intro">
+            Dari diskusi teknis hingga kunjungan sekolah, berbicara di depan audiens melatih cara menyampaikan ide dengan jelas.
+          </p>
+        </div>
+
+        <div class="stage-grid">
+          <article class="stage-item reveal">
+            <p class="stage-year">2025</p>
+            <h3>MC Software Engineering Talk</h3>
+            <p>Memandu jalannya sesi diskusi dan tanya jawab pada acara Software Engineering Talk 2025.</p>
+          </article>
+          <article class="stage-item reveal">
+            <p class="stage-year">2024</p>
+            <h3>MC dan Speaker Division Visit, ILITS Forda Batam</h3>
+            <p>Membawakan materi sekaligus memandu sesi pengenalan kampus ITS bagi siswa di Batam.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Lain -->
+    <section class="scene scene-extras" data-scene="04 · Pengalaman lain">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Catatan Tambahan</p>
+          <h2>Pengalaman Lain</h2>
+        </div>
+
+        <ul class="compact-list reveal">
+          <li>
+            <strong>Staff Ahli Seminar Schematics</strong>
+            <span>April 2025 sampai 2026</span>
+          </li>
+          <li>
+            <strong>Evaluator Schematics BST 2026</strong>
+            <span>2026</span>
+          </li>
+          <li>
+            <strong>Evaluator dan Pembuat Materi BST 2025</strong>
+            <span>2025</span>
+          </li>
+          <li>
+            <strong>Gold Medal SEAMO Paper D</strong>
+            <span>2020</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- After Credits: Di luar layar -->
+    <section class="scene scene-credits" data-scene="Di luar layar">
+      <div class="container credits-box reveal">
+        <p class="eyebrow">After Credits</p>
+        <h2>Di luar layar</h2>
+        <p class="credits-text">
+          Di luar urusan kode dan rapat himpunan, saya suka menonton film, mengikuti drama Korea action, dan mendengarkan lagu-lagu Sal saat butuh suasana tenang. Awalnya memang terdengar pendiam, tetapi kalau sudah akrab, obrolan bisa berjalan santai dan penuh candaan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="scene scene-contact" data-scene="Kontak">
+      <div class="container contact-inner reveal">
+        <p class="eyebrow">Kontak</p>
+        <h2>Mari berdiskusi</h2>
+        <p class="section-intro">
+          Terbuka untuk peluang magang software engineering, proyek frontend atau data, dan kolaborasi organisasi.
+        </p>
+
+        <ul class="contact-links">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:ziyadraziq01@gmail.com" class="text-link">ziyadraziq01@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/ziyad-raziq-lahitidra-afey-98a27b194/" target="_blank" rel="noopener noreferrer" class="text-link">linkedin.com/in/ziyad-raziq-lahitidra-afey-98a27b194</a>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/ItsYad" target="_blank" rel="noopener noreferrer" class="text-link">github.com/ItsYad</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Ziyad Raziq Lahitidra Afey · Surabaya</span>
+      <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Unduh CV (PDF)</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
