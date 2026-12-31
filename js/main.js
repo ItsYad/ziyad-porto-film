@@ -51,6 +51,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const wrap = document.getElementById("featured-projects");
     if (!wrap || !i18n) return;
     const t = i18n.ui[lang].ngoding;
+    const caseStudyBtnLabel = lang === "en" ? "Read full case study" : "Baca studi kasus lengkap";
     wrap.innerHTML = i18n.featuredProjects
       .map((p, idx) => {
         const titleText = loc(p.title, lang);
@@ -89,9 +90,12 @@ window.addEventListener("DOMContentLoaded", () => {
                     ${p.technologies.map((tech) => `<li>${esc(tech)}</li>`).join("")}
                   </ul>
                 </div>
-                <button type="button" class="case-toggle magnetic" aria-expanded="false" aria-controls="case-detail-${esc(p.id)}">
-                  ${esc(t.openDetail)}
-                </button>
+                <div class="case-actions-row">
+                  <button type="button" class="case-toggle magnetic" aria-expanded="false" aria-controls="case-detail-${esc(p.id)}">
+                    ${esc(t.openDetail)}
+                  </button>
+                  ${p.id === "event-ticketing-booking" ? `<a href="case-study.html" class="text-link">${esc(caseStudyBtnLabel)}</a>` : ""}
+                </div>
               </div>
               <div id="case-detail-${esc(p.id)}" class="case-detail" hidden>
                 <dl class="detail-grid">
@@ -310,6 +314,74 @@ window.addEventListener("DOMContentLoaded", () => {
       .join("");
   };
 
+  const renderCaseStudy = (lang) => {
+    const flow = document.getElementById("cs-flow");
+    if (!flow || !i18n || !i18n.caseStudy) return;
+    const cs = i18n.caseStudy[lang];
+    if (!cs) return;
+    document.title = cs.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", cs.metaDesc);
+
+    const setEl = (id, text) => {
+      const el = document.getElementById(id);
+      if (el && text != null) el.textContent = text;
+    };
+    setEl("cs-skip", cs.skip);
+    setEl("cs-back-nav", cs.backNav);
+    setEl("cs-repo-nav", cs.repoNav);
+    setEl("cs-cv-nav", cs.cvNav);
+    setEl("cs-back-top", cs.backTop);
+    setEl("cs-eyebrow", cs.eyebrow);
+    setEl("cs-title", cs.title);
+    setEl("cs-subtitle", cs.subtitle);
+
+    const secMap = [
+      ["cs-summary", cs.summary],
+      ["cs-problem", cs.problem],
+      ["cs-role", cs.role],
+      ["cs-decisions", cs.decisions],
+      ["cs-constraints", cs.constraints],
+      ["cs-outcome", cs.outcome],
+      ["cs-lessons", cs.lessons],
+    ];
+    secMap.forEach(([id, data]) => {
+      const sec = document.getElementById(id);
+      if (!sec || !data) return;
+      const h2 = sec.querySelector("h2");
+      if (h2) h2.textContent = data.heading;
+      if (Array.isArray(data.bullets)) {
+        const ul = sec.querySelector("ul");
+        if (ul) ul.innerHTML = data.bullets.map((b) => `<li>${esc(b)}</li>`).join("");
+      } else {
+        const p = sec.querySelector("p");
+        if (p) p.textContent = data.body;
+      }
+    });
+
+    const diagSec = document.getElementById("cs-diagram");
+    if (diagSec && cs.diagram) {
+      const h2 = diagSec.querySelector("h2");
+      if (h2) h2.textContent = cs.diagram.heading;
+      setEl("cs-diagram-note", cs.diagram.note);
+      setEl("cs-endpoints-title", cs.diagram.endpointsTitle);
+      const archGrid = document.getElementById("cs-arch-grid");
+      if (archGrid) {
+        archGrid.innerHTML = cs.diagram.layers
+          .map(
+            (l, i) => `
+              <div class="cs-layer-card">
+                <span class="archive-meta">Layer 0${i + 1}</span>
+                <h3>${esc(l.name)}</h3>
+                <p>${esc(l.desc)}</p>
+              </div>
+            `
+          )
+          .join("");
+      }
+    }
+  };
+
   const applyLanguage = (lang, persist = false) => {
     if (!i18n || !i18n.ui[lang]) return;
     currentLang = lang;
@@ -421,6 +493,7 @@ window.addEventListener("DOMContentLoaded", () => {
     renderCertificates(lang);
     renderGallery(lang);
     renderExtras(lang);
+    renderCaseStudy(lang);
     resolveCvLinks(lang);
 
     if (typeof window.ScrollTrigger !== "undefined") {

@@ -1944,5 +1944,147 @@ window.PORTO_I18N = {
         "en": "Training session with UKM Softball ITS"
       }
     }
-  ]
+  ],
+  "caseStudy": {
+    "id": {
+      "pageTitle": "Studi Kasus: Event Ticketing & Booking System | Ziyad Raziq",
+      "metaDesc": "Studi kasus proyek Event Ticketing & Booking System menggunakan Python, FastAPI, Clean Architecture, DDD, CQRS, dan PostgreSQL.",
+      "skip": "Lewati ke studi kasus",
+      "backNav": "Kembali ke Portofolio",
+      "repoNav": "Repository GitHub",
+      "cvNav": "Unduh CV",
+      "backTop": "Kembali ke Scene 01: Ngoding",
+      "eyebrow": "Studi Kasus · Rekayasa Backend",
+      "title": "Event Ticketing & Booking System",
+      "subtitle": "Sistem backend pemesanan tiket acara berarsitektur Clean Architecture, Domain-Driven Design (DDD), dan CQRS dengan pemisahan 4 layer.",
+      "summary": {
+        "heading": "1. Ringkasan",
+        "body": "Sistem backend pemesanan tiket acara berarsitektur Clean Architecture, Domain-Driven Design (DDD), dan CQRS dengan pemisahan layer Domain, Application, Infrastructure, dan Presentation."
+      },
+      "problem": {
+        "heading": "2. Masalah",
+        "body": "Alur pemesanan tiket acara membutuhkan pengelolaan batas waktu pembayaran (15 menit), validasi nominal pembayaran, pencegahan duplikasi check-in di gate, serta aturan pengajuan refund yang terkontrol."
+      },
+      "role": {
+        "heading": "3. Peran Saya",
+        "body": "Backend Developer pada proyek mata kuliah Konstruksi Perangkat Lunak (Week 12-13 Clean Architecture)."
+      },
+      "decisions": {
+        "heading": "4. Keputusan Teknis",
+        "bullets": [
+          "Memisahkan kode menjadi 4 layer: src/domain, src/application, src/infrastructure, dan src/presentation.",
+          "Menerapkan 4 Aggregate Roots (Event, Booking, Ticket, Refund), Money Value Object, dan Domain Events.",
+          "Menggunakan pola CQRS untuk memisahkan command dan query pada layer Application, serta dukungan PostgreSQL dan In-Memory repository dengan migrasi Alembic."
+        ]
+      },
+      "constraints": {
+        "heading": "5. Kendala",
+        "body": "[PLACEHOLDER: catatan kendala teknis atau tim selama pengerjaan belum tersedia di data sumber]"
+      },
+      "outcome": {
+        "heading": "6. Hasil",
+        "bullets": [
+          "Tersedia endpoint manajemen event, kategori tiket, booking dengan batas waktu otomatis 15 menit, check-in gate anti duplikat, dan alur refund hingga status pencairan (PaidOut).",
+          "Dilengkapi test suite pada tests/domain dan tests/application menggunakan Pytest."
+        ]
+      },
+      "lessons": {
+        "heading": "7. Pelajaran",
+        "body": "[PLACEHOLDER: refleksi dan pelajaran utama proyek belum tersedia di data sumber]"
+      },
+      "diagram": {
+        "heading": "8. Screenshot / Diagram Arsitektur",
+        "note": "Diagram 4 layer Clean Architecture dan daftar endpoint utama dari repository ItsYad/Event-Ticketing-Booking-System.",
+        "endpointsTitle": "Endpoint Utama",
+        "layers": [
+          {
+            "name": "Presentation",
+            "desc": "FastAPI routers & Pydantic schemas"
+          },
+          {
+            "name": "Application",
+            "desc": "CQRS commands, queries, DTOs, handlers"
+          },
+          {
+            "name": "Domain",
+            "desc": "Event, Booking, Ticket, Refund, Money, DomainEvent"
+          },
+          {
+            "name": "Infrastructure",
+            "desc": "PostgreSQL & In-Memory repos, SQLAlchemy, Alembic"
+          }
+        ]
+      }
+    },
+    "en": {
+      "pageTitle": "Case Study: Event Ticketing & Booking System | Ziyad Raziq",
+      "metaDesc": "Backend architecture case study of Event Ticketing & Booking System built with Python, FastAPI, Clean Architecture, DDD, CQRS, and PostgreSQL.",
+      "skip": "Skip to case study",
+      "backNav": "Back to Portfolio",
+      "repoNav": "GitHub Repository",
+      "cvNav": "Download CV",
+      "backTop": "Back to Scene 01: Projects",
+      "eyebrow": "Case Study · Backend Engineering",
+      "title": "Event Ticketing & Booking System",
+      "subtitle": "An event ticketing and booking backend built with Clean Architecture, Domain-Driven Design (DDD), and CQRS across four separated layers.",
+      "summary": {
+        "heading": "1. Overview",
+        "body": "An event ticketing and booking backend designed with Clean Architecture, Domain-Driven Design (DDD), and CQRS across Domain, Application, Infrastructure, and Presentation layers."
+      },
+      "problem": {
+        "heading": "2. Problem",
+        "body": "Event ticket booking requires enforcing a 15-minute payment reservation window, validating exact payment amounts, preventing duplicate gate check-ins, and controlling refund eligibility."
+      },
+      "role": {
+        "heading": "3. My Role",
+        "body": "Backend Developer for the Software Construction coursework project (Week 12-13 Clean Architecture)."
+      },
+      "decisions": {
+        "heading": "4. Technical Decisions",
+        "bullets": [
+          "Separated the codebase into four layers: src/domain, src/application, src/infrastructure, and src/presentation.",
+          "Modeled four Aggregate Roots (Event, Booking, Ticket, Refund), a Money Value Object, and Domain Events.",
+          "Applied CQRS to separate commands and queries in the Application layer, backed by PostgreSQL and In-Memory repositories with Alembic migrations."
+        ]
+      },
+      "constraints": {
+        "heading": "5. Constraints & Challenges",
+        "body": "[PLACEHOLDER: specific implementation challenges or constraints are not yet recorded in the source data]"
+      },
+      "outcome": {
+        "heading": "6. Outcome",
+        "bullets": [
+          "Delivered API endpoints for event management, ticket categories, 15-minute expiring bookings, duplicate-safe gate check-in, and refund payout tracking (PaidOut).",
+          "Backed by automated domain and application test suites under tests/domain and tests/application using Pytest."
+        ]
+      },
+      "lessons": {
+        "heading": "7. Lessons Learned",
+        "body": "[PLACEHOLDER: key takeaways and reflections are not yet recorded in the source data]"
+      },
+      "diagram": {
+        "heading": "8. Screenshot / Architecture Diagram",
+        "note": "Four-layer Clean Architecture breakdown and core endpoints from ItsYad/Event-Ticketing-Booking-System.",
+        "endpointsTitle": "Core Endpoints",
+        "layers": [
+          {
+            "name": "Presentation",
+            "desc": "FastAPI routers & Pydantic schemas"
+          },
+          {
+            "name": "Application",
+            "desc": "CQRS commands, queries, DTOs, handlers"
+          },
+          {
+            "name": "Domain",
+            "desc": "Event, Booking, Ticket, Refund, Money, DomainEvent"
+          },
+          {
+            "name": "Infrastructure",
+            "desc": "PostgreSQL & In-Memory repos, SQLAlchemy, Alembic"
+          }
+        ]
+      }
+    }
+  }
 };
