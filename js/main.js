@@ -36,6 +36,116 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // 1. Saklar Kalem / Ceria (tersinkronisasi antara header & opening)
+  const moodButtons = document.querySelectorAll(".mood-btn[data-mood-target]");
+  const moodTexts = document.querySelectorAll("[data-calm][data-cheerful]");
+  const moodRipple = document.getElementById("mood-ripple");
+  let currentMood = "kalem";
+  let panggungTween = null;
+
+  const updatePanggungScroll = (mood) => {
+    if (typeof window.gsap === "undefined" || !window.ScrollTrigger) return;
+    if (panggungTween) {
+      if (panggungTween.scrollTrigger) panggungTween.scrollTrigger.kill();
+      panggungTween.kill();
+    }
+    const startBg = mood === "ceria" ? "#F3E6D3" : "#222633";
+    const startColor = mood === "ceria" ? "#171A23" : "#E9E6DF";
+    panggungTween = window.gsap.fromTo(
+      "#panggung",
+      { backgroundColor: startBg, color: startColor },
+      {
+        backgroundColor: "#F2A65A",
+        color: "#12151D",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#panggung",
+          start: "top 85%",
+          end: "top 40%",
+          scrub: true,
+        },
+      }
+    );
+  };
+
+  const applyMood = (nextMood, triggerEl, event) => {
+    if (nextMood === currentMood) return;
+    currentMood = nextMood;
+
+    const syncState = () => {
+      if (nextMood === "ceria") {
+        document.documentElement.setAttribute("data-mood", "ceria");
+      } else {
+        document.documentElement.removeAttribute("data-mood");
+      }
+
+      moodButtons.forEach((btn) => {
+        const active = btn.getAttribute("data-mood-target") === nextMood;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      moodTexts.forEach((el) => {
+        const copy = el.getAttribute(
+          nextMood === "ceria" ? "data-cheerful" : "data-calm"
+        );
+        if (copy) el.textContent = copy;
+      });
+
+      updatePanggungScroll(nextMood);
+    };
+
+    if (
+      prefersReducedMotion ||
+      typeof window.gsap === "undefined" ||
+      !moodRipple ||
+      !triggerEl
+    ) {
+      syncState();
+      return;
+    }
+
+    const rect = triggerEl.getBoundingClientRect();
+    const originX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+    const originY = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+    const maxDist = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY)
+    );
+    const targetScale = (maxDist * 2.1) / 24;
+    const rippleColor = nextMood === "ceria" ? "#FBF4E9" : "#12151D";
+
+    window.gsap.killTweensOf(moodRipple);
+    window.gsap.set(moodRipple, {
+      left: originX,
+      top: originY,
+      scale: 0,
+      opacity: 0.92,
+      backgroundColor: rippleColor,
+    });
+
+    window.gsap
+      .timeline()
+      .to(moodRipple, {
+        scale: targetScale,
+        duration: 0.48,
+        ease: "power2.inOut",
+      })
+      .add(syncState, 0.22)
+      .to(moodRipple, {
+        opacity: 0,
+        duration: 0.24,
+        ease: "power1.out",
+      });
+  };
+
+  moodButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const target = btn.getAttribute("data-mood-target");
+      if (target) applyMood(target, btn, e);
+    });
+  });
+
   // Fallback jika GSAP tidak termuat atau reduced-motion aktif
   if (prefersReducedMotion || typeof window.gsap === "undefined") {
     const sceneThree = document.getElementById("panggung");
@@ -201,21 +311,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // 6. Scene 3: Warna latar berubah mulus menjadi aksen saat di-scroll
-  gsap.fromTo(
-    "#panggung",
-    { backgroundColor: "#222633", color: "#E9E6DF" },
-    {
-      backgroundColor: "#F2A65A",
-      color: "#12151D",
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#panggung",
-        start: "top 85%",
-        end: "top 40%",
-        scrub: true,
-      },
-    }
-  );
+  updatePanggungScroll(currentMood);
 
   // Indikator scene aktif
   const sceneLabel = document.getElementById("scene-label");
@@ -233,13 +329,14 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Tombol magnetik (desktop pointer fine)
+  // 7. Tombol magnetik (desktop pointer fine, lebih hidup di mode Ceria)
   if (isDesktop && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".magnetic").forEach((btn) => {
       btn.addEventListener("mousemove", (e) => {
         const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - rect.left - rect.width / 2) * 0.16;
-        const dy = (e.clientY - rect.top - rect.height / 2) * 0.16;
+        const factor = currentMood === "ceria" ? 0.24 : 0.16;
+        const dx = (e.clientX - rect.left - rect.width / 2) * factor;
+        const dy = (e.clientY - rect.top - rect.height / 2) * factor;
         gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: "power2.out" });
       });
       btn.addEventListener("mouseleave", () => {

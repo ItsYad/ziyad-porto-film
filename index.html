@@ -20,6 +20,7 @@
 
   <!-- Film Grain Texture Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
+  <div id="mood-ripple" class="mood-ripple" aria-hidden="true"></div>
 
   <!-- Curtain Intro (aktif hanya jika GSAP termuat di desktop) -->
   <div id="curtain" class="curtain" aria-hidden="true">
@@ -35,10 +36,17 @@
         ziyad<span class="brand-dot">.</span>
       </a>
 
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
-        <span></span>
-        <span></span>
-      </button>
+      <div class="header-controls">
+        <div class="mood-switch" role="group" aria-label="Pilih suasana tampilan">
+          <button type="button" class="mood-btn is-active" data-mood-target="kalem" aria-pressed="true">Kalem</button>
+          <button type="button" class="mood-btn" data-mood-target="ceria" aria-pressed="false">Ceria</button>
+        </div>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-cv btn-cv--mobile magnetic">CV</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
 
       <nav id="primary-nav" class="site-nav" aria-label="Navigasi utama">
         <a href="#ngoding">Ngoding</a>
@@ -70,12 +78,19 @@
             <span class="word-wrap"><span class="word">soal</span></span>
             <span class="word-wrap"><span class="word">ide.</span></span>
           </h1>
-          <p class="lead">
+          <p class="lead" data-calm="Halo, aku Ziyad. Mahasiswa Software Engineering ITS yang suka membangun aplikasi, memimpin tim, dan bicara di depan orang." data-cheerful="Halo, aku Ziyad! Mahasiswa Software Engineering ITS yang betah ngoprek aplikasi, seru-seruan mimpin tim, dan doyan ngobrol di depan orang.">
             Halo, aku Ziyad. Mahasiswa Software Engineering ITS yang suka membangun aplikasi, memimpin tim, dan bicara di depan orang.
           </p>
           <div class="opening-actions">
             <a href="#ngoding" class="btn-primary magnetic">Mulai ceritanya</a>
             <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic">Lihat CV (PDF)</a>
+          </div>
+          <div class="opening-mood">
+            <span class="opening-mood-label">Suasana:</span>
+            <div class="mood-switch mood-switch--hero" role="group" aria-label="Pilih suasana tampilan di pembuka">
+              <button type="button" class="mood-btn is-active" data-mood-target="kalem" aria-pressed="true">Kalem</button>
+              <button type="button" class="mood-btn" data-mood-target="ceria" aria-pressed="false">Ceria</button>
+            </div>
           </div>
         </div>
 
@@ -94,7 +109,7 @@
         <div class="title-card">
           <p class="eyebrow">Scene 01</p>
           <h2>Ngoding</h2>
-          <p class="section-intro">
+          <p class="section-intro" data-calm="Tiga studi kasus utama dari perkuliahan dan proyek tim, lengkap dengan masalah, peran, serta teknologi yang dipakai." data-cheerful="Ini tiga proyek andalan dari kuliah dan kerja bareng tim, mulai dari masalahnya sampai stack yang kami pakai.">
             Tiga studi kasus utama dari perkuliahan dan proyek tim, lengkap dengan masalah, peran, serta teknologi yang dipakai.
           </p>
         </div>
@@ -328,7 +343,7 @@
         <div class="title-card">
           <p class="eyebrow">Scene 02</p>
           <h2>Memimpin</h2>
-          <p class="section-intro">
+          <p class="section-intro" data-calm="Menggerakkan tim mahasiswa, menyusun arah program, dan mengelola kemitraan di lingkungan ITS." data-cheerful="Cerita di balik layar saat bareng-bareng ngatur program, tim mahasiswa, dan sponsor di lingkungan ITS.">
             Menggerakkan tim mahasiswa, menyusun arah program, dan mengelola kemitraan di lingkungan ITS.
           </p>
         </div>
@@ -396,7 +411,7 @@
         <div class="title-card">
           <p class="eyebrow">Scene 03</p>
           <h2>Di panggung</h2>
-          <p class="section-intro">
+          <p class="section-intro" data-calm="Dari diskusi teknis hingga kunjungan sekolah, berbicara di depan audiens melatih cara menyampaikan ide dengan jelas." data-cheerful="Dari ngobrolin software sampai nyapa siswa sekolah, panggung selalu jadi tempat seru buat bagi cerita.">
             Dari diskusi teknis hingga kunjungan sekolah, berbicara di depan audiens melatih cara menyampaikan ide dengan jelas.
           </p>
         </div>
@@ -461,7 +476,7 @@
       <div class="container contact-inner">
         <p class="eyebrow">Kontak</p>
         <h2>Mari berdiskusi</h2>
-        <p class="section-intro">
+        <p class="section-intro" data-calm="Terbuka untuk peluang magang software engineering, proyek frontend atau data, dan kolaborasi organisasi." data-cheerful="Yuk ngobrol! Terbuka untuk peluang magang software engineering, proyek frontend atau data, dan kolaborasi bareng.">
           Terbuka untuk peluang magang software engineering, proyek frontend atau data, dan kolaborasi organisasi.
         </p>
 
